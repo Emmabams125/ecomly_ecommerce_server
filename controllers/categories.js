@@ -1,0 +1,29 @@
+const express = require('express');
+const router = express.Router();
+const { category, Category } = require('../models/category');
+
+exports.getCategories = async function (req, res) {
+    try {
+        const categories = await category.find();
+        if (!categories) {
+            return res.staus(404).json({ message: 'Categories not found' });
+        }
+        return res.json(categories);
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ type: error.name, message: error.message });
+    }
+};
+
+exports.getCategoriesById = async function (req, res) {
+    try {
+        const category = await Category.findById(req.params.id);
+        if (!category) {
+            return res.status(404).json({ message: 'Category not found' });
+        }
+        return res.json(category);
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ type: error.name, message: error.message });
+    }
+}
